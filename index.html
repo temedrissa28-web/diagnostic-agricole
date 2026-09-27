@@ -1832,7 +1832,8 @@ document.getElementById("calculate-btn").addEventListener("click", () => {
   const regionF = document.getElementById("region-input-fert").value.trim();
   const regionLineF = regionF ? `\nRégion/localité : ${regionF}` : "";
   const stadeLigne = joursValides ? `\nJours depuis semis/repiquage : ${joursActuels}\nJaunissement visible : ${fJaunissement === "oui" ? "oui" : "non"}` : "";
-  const waMessage = `📋 FICHE DE FERTILISATION — N° ${refCodeMsg}${regionLineF}\n\nCulture : ${CULTURE_LABELS[fSelectedCulture]}\nType : ${TYPE_LABELS[fSelectedType]}\nSurface : ${surface} m²\n${spacingNote}${stadeLigne}\n\n— PLAN CALCULÉ PAR L'OUTIL —${planText}\n\nConseil : ${data.conseil}\n\n(Aide à la décision — à confirmer par le conseiller)`;
+  const agentLineF = currentAgent ? "\nAgent : " + currentAgent : "";
+  const waMessage = `📋 FICHE DE FERTILISATION — N° ${refCodeMsg}${regionLineF}${agentLineF}\n\nCulture : ${CULTURE_LABELS[fSelectedCulture]}\nType : ${TYPE_LABELS[fSelectedType]}\nSurface : ${surface} m²\n${spacingNote}${stadeLigne}\n\n— PLAN CALCULÉ PAR L'OUTIL —${planText}\n\nConseil : ${data.conseil}\n\n(Aide à la décision — à confirmer par le conseiller)`;
   const waLink = "https://wa.me/22674864682?text=" + encodeURIComponent(waMessage);
   lastMessageFert = waMessage;
   if (fileShareSupported) { document.getElementById("photo-block-fert").classList.remove("hidden"); document.getElementById("share-photo-btn-fert").classList.remove("hidden"); }
@@ -2069,7 +2070,8 @@ solSubmitBtn.addEventListener("click", () => {
 
   const regionSol = document.getElementById("region-input-sol").value.trim();
   const regionLineSol = regionSol ? `\nRégion/localité : ${regionSol}` : "";
-  const waMessage = `📋 FICHE D'ÉVALUATION DU SOL — N° ${refCodeMsg}${regionLineSol}\n\nObservations transmises :\n${obsLines.join("\n")}\n\n— RÉSULTAT DE L'OUTIL —\n${scored.map((s,i) => `\n${i+1}. ${s.nom} (${s.pct}% de correspondance)\n   Description : ${s.description}\n   Aptitudes par culture :\n   ${aptitudesText(s)}\n   Amendements conseillés : ${s.amendements}\n   Pour confirmer : ${s.missingLabels.length > 0 ? s.missingLabels.join(", ") : "tous les indices sont déjà présents"}`).join("\n")}\n\n(Aide à la décision — à confirmer par le conseiller)`;
+  const agentLineSol = currentAgent ? "\nAgent : " + currentAgent : "";
+  const waMessage = `📋 FICHE D'ÉVALUATION DU SOL — N° ${refCodeMsg}${regionLineSol}${agentLineSol}\n\nObservations transmises :\n${obsLines.join("\n")}\n\n— RÉSULTAT DE L'OUTIL —\n${scored.map((s,i) => `\n${i+1}. ${s.nom} (${s.pct}% de correspondance)\n   Description : ${s.description}\n   Aptitudes par culture :\n   ${aptitudesText(s)}\n   Amendements conseillés : ${s.amendements}\n   Pour confirmer : ${s.missingLabels.length > 0 ? s.missingLabels.join(", ") : "tous les indices sont déjà présents"}`).join("\n")}\n\n(Aide à la décision — à confirmer par le conseiller)`;
   const waLink = "https://wa.me/22674864682?text=" + encodeURIComponent(waMessage);
   lastMessageSol = waMessage;
   if (fileShareSupported) { document.getElementById("photo-block-sol").classList.remove("hidden"); document.getElementById("share-photo-btn-sol").classList.remove("hidden"); }
@@ -2572,7 +2574,8 @@ document.getElementById("submit-btn").addEventListener("click", () => {
 
   const region = document.getElementById("region-input-diag").value.trim();
   const regionLine = region ? `\nRégion/localité : ${region}` : "";
-  const waMessage = `📋 FICHE DE DIAGNOSTIC — N° ${refCodeMsg}${regionLine}\n\nCulture : ${CULTURE_LABELS[selectedCulture]}\n\nSymptômes observés :\n${symptomLabels}${precisionsText}\n\n— RÉSULTAT DE L'OUTIL —${hypothesesText}\n\n(Aide à la décision — à confirmer par le conseiller)`;
+  const agentLineDiag = currentAgent ? "\nAgent : " + currentAgent : "";
+  const waMessage = `📋 FICHE DE DIAGNOSTIC — N° ${refCodeMsg}${regionLine}${agentLineDiag}\n\nCulture : ${CULTURE_LABELS[selectedCulture]}\n\nSymptômes observés :\n${symptomLabels}${precisionsText}\n\n— RÉSULTAT DE L'OUTIL —${hypothesesText}\n\n(Aide à la décision — à confirmer par le conseiller)`;
   const waLink = "https://wa.me/22674864682?text=" + encodeURIComponent(waMessage);
   lastMessageDiag = waMessage;
   if (fileShareSupported) { document.getElementById("photo-block-diag").classList.remove("hidden"); document.getElementById("share-photo-btn-diag").classList.remove("hidden"); }
@@ -2858,7 +2861,8 @@ degatsSubmitBtn.addEventListener("click", () => {
 
   const constatText = `\n\n— CONSTAT DE DÉGÂTS (document de base pour médiation) —\nDate du constat : ${dateConstat}\nRégion/localité : ${regionD || "non précisée"}\nCulture concernée : ${CULTURE_LABELS[dSelectedCulture]}\nStade au moment du dégât : ${STADE_LABELS_DEGATS[degatsAnswers.stade]}\nCause déclarée du dégât : ${CAUSE_LABELS_DEGATS[degatsAnswers.cause]}\nSuperficie estimée touchée : ${ETENDUE_LABELS_DEGATS[degatsAnswers.etendue]}\nSévérité observée : ${SEVERITE_LABELS_DEGATS[degatsAnswers.severite]}\nRendement habituel déclaré : ${rendementD || "non précisé"}\n\nCe constat décrit les faits observés. Le montant d'un éventuel dédommagement reste à déterminer entre les parties, un comité local ou une autorité compétente, sur la base des prix du marché en vigueur — il n'est pas calculé par cet outil.\n\nTémoin 1 : ______________________\nTémoin 2 : ______________________\nSignature producteur : ______________________\nSignature partie mise en cause : ______________________`;
 
-  const waMessage = `📋 FICHE D'ÉVALUATION DES DÉGÂTS — N° ${refCodeMsg}${regionLineD}\n\nCulture : ${CULTURE_LABELS[dSelectedCulture]}\nCause probable : ${CAUSE_LABELS_DEGATS[degatsAnswers.cause]}\nStade au moment du dégât : ${STADE_LABELS_DEGATS[degatsAnswers.stade]}\nPart de la parcelle touchée : ${ETENDUE_LABELS_DEGATS[degatsAnswers.etendue]}\nSévérité sur les plants touchés : ${SEVERITE_LABELS_DEGATS[degatsAnswers.severite]}\n\n— RÉSULTAT DE L'OUTIL —\nNiveau estimé : ${result.niveau}\n${result.description}\n\nRecommandation générale : ${result.recoGenerale}\n\nRecommandation liée au stade : ${result.recoStade}${constatText}\n\n(Aide à la décision — à confirmer par le conseiller)`;
+  const agentLineD = currentAgent ? "\nAgent : " + currentAgent : "";
+  const waMessage = `📋 FICHE D'ÉVALUATION DES DÉGÂTS — N° ${refCodeMsg}${regionLineD}${agentLineD}\n\nCulture : ${CULTURE_LABELS[dSelectedCulture]}\nCause probable : ${CAUSE_LABELS_DEGATS[degatsAnswers.cause]}\nStade au moment du dégât : ${STADE_LABELS_DEGATS[degatsAnswers.stade]}\nPart de la parcelle touchée : ${ETENDUE_LABELS_DEGATS[degatsAnswers.etendue]}\nSévérité sur les plants touchés : ${SEVERITE_LABELS_DEGATS[degatsAnswers.severite]}\n\n— RÉSULTAT DE L'OUTIL —\nNiveau estimé : ${result.niveau}\n${result.description}\n\nRecommandation générale : ${result.recoGenerale}\n\nRecommandation liée au stade : ${result.recoStade}${constatText}\n\n(Aide à la décision — à confirmer par le conseiller)`;
   const waLink = "https://wa.me/22674864682?text=" + encodeURIComponent(waMessage);
   lastMessageDegats = waMessage;
   if (fileShareSupported) { document.getElementById("photo-block-degats").classList.remove("hidden"); document.getElementById("share-photo-btn-degats").classList.remove("hidden"); }
